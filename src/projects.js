@@ -5,6 +5,23 @@ export const imageUrl = (file) => `${import.meta.env.BASE_URL}images/${file}`;
 // Para añadir proyectos basta agregar objetos con esta misma estructura.
 export const projects = [
   {
+    id: 'neumonia', featured: true,
+    category: 'VISIÓN ARTIFICIAL · IMÁGENES MÉDICAS',
+    title: 'Clasificación de neumonía en radiografías de tórax y auditoría Grad-CAM',
+    text: 'Pipeline reproducible en PyTorch sobre radiografías pediátricas sin fuga de pacientes, evaluado con tres semillas y auditado visualmente con Grad-CAM para detectar sesgos.',
+    tech: ['Python', 'PyTorch', 'MobileNetV2', 'Grad-CAM', 'Scikit-learn', 'Streamlit'],
+    team: 'Proyecto grupal · UNI', people: 'Ariana Mercado y Martin Centeno.', peopleLabel: 'Integrantes',
+    problem: 'Clasificar radiografías de tórax pediátricas (Normal vs. Neumonía) sobre Kermany et al. (2018) evitando fuga de información por paciente, duplicados exactos y sobreoptimismo por métricas aisladas.',
+    solution: 'Se eliminaron 32 duplicados exactos (MD5), se re-particionaron 5,824 placas agrupando por paciente con StratifiedGroupKFold (0 fuga verificada) y se compararon seis configuraciones progresivas (Regresión Logística, MLP, CNN propia, augmentation clínico y MobileNetV2 con fine-tuning) bajo tres semillas, calibrando el umbral en validación y auditando la atención con Grad-CAM.',
+    results: 'MobileNetV2 con fine-tuning de los últimos cuatro bloques alcanzó un AUC-ROC de 0.9944 ± 0.0001, sensibilidad de 0.9751 ± 0.0066 y especificidad de 0.9482 ± 0.0190 en prueba (n = 836). La auditoría con Grad-CAM permitió identificar tanto consolidaciones pulmonares reales como atajos visuales (electrodos y marcas laterales), demostrando límites claros de generalización. Uso estrictamente académico.',
+    link: 'https://github.com/AriGits1/chest-xray-pneumonia-audit',
+    images: [
+      { file: 'neumonia/gradcam-auditoria.png', alt: 'Panel Grad-CAM sobre MobileNetV2 mostrando casos VP, VN, FN y FP en radiografías de tórax pediátricas.', caption: 'Auditoría visual con Grad-CAM sobre casos VP, VN, FN y FP (atención pulmonar y detección de atajos visuales).' },
+      { file: 'neumonia/curvas.png', alt: 'Curvas de pérdida ponderada en entrenamiento y AUC-ROC en validación por época para CNN propia y MobileNetV2.', caption: 'Convergencia por época: CNN propia (con y sin augmentation) frente a MobileNetV2 congelada y con fine-tuning.' },
+      { file: 'neumonia/roc-umbral.png', alt: 'Curva ROC en conjunto de prueba con AUC de 0.9945 y gráfica de sensibilidad y especificidad frente al umbral en validación.', caption: 'Curva ROC en prueba (AUC = 0.9945) y calibración del umbral en validación (Índice de Youden, τ = 0.521).' },
+    ],
+  },
+  {
     id: 'trafico', featured: true,
     category: 'MACHINE LEARNING · APLICACIÓN',
     title: 'Análisis inteligente de tráfico urbano',
